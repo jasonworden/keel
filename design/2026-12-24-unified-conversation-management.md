@@ -34,8 +34,8 @@
 ```mermaid
 flowchart TD
   subgraph Web[前端]
-    UI[侧栏行 / 搜索结果 / 全局入口] -->|open_session_command { key, requestId }| API[命令发送 actions]
-    UI -->|management session_command { key, op }| API
+    UI[侧栏行 / 搜索结果 / 全局入口] -->|"open_session_command { key, requestId }"| API[命令发送 actions]
+    UI -->|"management session_command { key, op }"| API
     API --> NOPS[NavigationOps 在飞状态机<br/>判据只看 requestId 回执与目标帧]
     SR[session_rows 帧] --> ROWSTORE[行存储 sessionRowsByProject]
     SC[snapshot / shared_opened 帧<br/>带 activeKey: SessionKey] --> VIEWSTORE[当前视图 activeSessionKey]
@@ -47,7 +47,7 @@ flowchart TD
     DECIDE -->|本端可开| LOCAL[切工作区若需要 + switchSession/switchConversation]
     DECIDE -->|别处持有| SHARED[附着共享 openSharedConversation]
     DECIDE -->|显式取权| TAKEOVER[takeOverConversation]
-    LOCAL --> ACK[session_command_result { requestId, ok, key, mode }<br/>+ 正常 snapshot 快照]
+    LOCAL --> ACK["session_command_result { requestId, ok, key, mode }<br/>+ 正常 snapshot 快照"]
     SHARED --> ACK2[session_command_result ok<br/>+ 带 sharedConversation 的快照]
     IDX[各引擎事实源 pi / universal / CLI] --> MERGE[统一行投影器<br/>单一合并顺序与 key 归一]
     MERGE --> SR

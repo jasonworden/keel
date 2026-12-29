@@ -18,7 +18,7 @@ flowchart LR
     G["模式门禁策略"] --> SL
     SL --> H["引擎 PromptComposer（只拼接）<br/>keel-engine/src/runtime/prompt-composer.ts"]
     A["宿主附录槽 host-appendix<br/>driver.syncAppendixSlot()"] --> H
-    H -->|compose()| L["TurnLoop 每轮取一次<br/>runtime/turn-loop.ts:103"]
+    H -->|"compose()"| L["TurnLoop 每轮取一次<br/>runtime/turn-loop.ts:103"]
 ```
 
 关键事实（都可核对）：
