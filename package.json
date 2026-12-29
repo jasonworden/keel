@@ -142,6 +142,7 @@
 		"format:check": "prettier --check server/ web/src/ extensions/ scripts/ bin/ desktop/ shared/ mobile/ browser/ plugin-sdk/ plugins/",
 		"lint": "oxlint server/ web/src/ extensions/ scripts/ bin/ desktop/ server/core/runtime",
 		"lint:fix": "oxlint --fix server/ web/src/ extensions/ scripts/ bin/ desktop/",
+		"lint:mermaid": "mermaid-lint",
 		"audit:themes": "node scripts/theme-audit.mjs --out .theme-audit/current",
 		"audit:diff": "node scripts/theme-diff.mjs .theme-audit/baseline .theme-audit/current",
 		"gen:atomic": "node scripts/gen-bin-atomic-file.mjs",
@@ -198,6 +199,7 @@
 		}
 	},
 	"devDependencies": {
+		"@mermaid-lint/cli": "0.87.0",
 		"@playwright/test": "^1.65.2",
 		"@types/chrome": "^0.3.7",
 		"@types/compression": "^1.8.1",

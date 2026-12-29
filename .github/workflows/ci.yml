@@ -42,6 +42,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Lint Mermaid diagrams
+        run: npm run lint:mermaid
+
       - name: Check protocol sync
         run: node scripts/check-protocol-sync.mjs
 
